@@ -1,0 +1,20 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path');
+(async()=>{const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),headless:true,args:['--no-sandbox']});try{
+const context=await browser.newContext({offline:true,viewport:{width:412,height:915},geolocation:{latitude:.0005,longitude:.0005,accuracy:5},permissions:['geolocation']});
+const page=await context.newPage(),errs=[];page.on('pageerror',e=>errs.push(String(e)));page.on('dialog',d=>d.accept());
+await page.goto('file://'+path.resolve(__dirname,'../app/src/main/assets/index.html'));
+assert.equal(await page.locator('#pointCount').innerText(),'0');
+await page.locator('#importFile').setInputFiles({name:'synthetic.csv',mimeType:'text/csv',buffer:Buffer.from('latitude,longitude\n0,0\n0,.001\n.001,.001\n.001,0')});
+await page.waitForFunction(()=>document.getElementById('pointCount').textContent==='4');
+assert.match(await page.locator('#areaOut').innerText(),/1,23/);
+const before=(await page.locator('#fieldMap').boundingBox()).height;
+await page.locator('#expandMap').click();
+const after=(await page.locator('#fieldMap').boundingBox()).height;assert(after>before);
+const toolbar=await page.locator('#expandMap').boundingBox(),map=await page.locator('#fieldMap').boundingBox();assert(toolbar.y+toolbar.height<=map.y);
+await page.locator('[data-tab=field]').click();assert.equal(await page.locator('#fieldMapSlot #fieldMap').count(),1);
+await page.locator('[data-tab=measure]').click();assert.equal(await page.locator('#measureMapSlot #fieldMap').count(),1);
+await page.locator('#useArea').click();assert.equal(await page.locator('#packsOut').innerText(),'1');
+await page.locator('#saveCalc').click();await page.locator('[data-tab=saved]').click();assert.match(await page.locator('#projects').innerText(),/Mombaça/);
+await page.reload();assert.match(await page.locator('#areaOut').innerText(),/1,23/);
+const download=page.waitForEvent('download');await page.locator('#exportGeo').click();assert.equal((await download).suggestedFilename(),'talhao.geojson');
+assert.deepEqual(errs,[]);console.log('OK: mobile offline, mapa ampliado, controles separados, importar, calcular, armazenar e exportar.');}finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

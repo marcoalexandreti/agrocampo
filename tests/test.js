@@ -1,0 +1,17 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync(__dirname+'/../app/src/main/assets/index.html','utf8');
+const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+new vm.Script(script);
+const core=script.slice(0,script.indexOf('function readStore'));
+const ctx={};vm.createContext(ctx);vm.runInContext(core+';globalThis.api={geom,calcEstimate,DEFAULT_POINTS,crops,distance};',ctx);
+const {geom,calcEstimate,DEFAULT_POINTS,crops}=ctx.api;
+assert.equal(DEFAULT_POINTS.length,0);
+const fixture=[{lat:0,lon:0},{lat:0,lon:.001},{lat:.001,lon:.001},{lat:.001,lon:0}];const g=geom(fixture);assert(g.area>12300&&g.area<12400);assert(g.perimeter>400&&g.perimeter<500);assert(!g.cross);
+const o={area:21.95,mode:'spv',reserve:0,pack:20,price:100,spv:3,extra:30,purity:80,germ:60};
+let r=calcEstimate(o);assert(Math.abs(r.qty-178.34375)<1e-6);assert.equal(r.packs,9);assert.equal(r.cost,900);assert.equal(r.vc,48);
+assert.equal(calcEstimate({...o,mode:'direct',directRate:10}).qty,219.5);
+assert.equal(calcEstimate({...o,area:1,mode:'population',population:60000,tgw:300,purity:100,germ:90,establishment:100}).qty,20);
+assert.equal(calcEstimate({...o,area:1,mode:'spacing',rowSpacing:1,plantSpacing:1,perHole:1,survival:100}).qty,10000);
+assert.throws(()=>calcEstimate({...o,germ:0}));assert.throws(()=>calcEstimate({...o,area:0}));assert.throws(()=>calcEstimate({...o,pack:0}));
+let sq=[{lat:0,lon:0},{lat:0,lon:.001},{lat:.001,lon:.001},{lat:.001,lon:0}];assert(geom(sq).area>12300&&geom(sq).area<12400);assert(geom([sq[0],sq[2],sq[1],sq[3]]).cross);
+assert(crops.length>=100);console.log('OK: sintaxe, geometria, cruzamento, 4 fórmulas, entradas inválidas, '+crops.length+' culturas. Área sintética: '+(g.area/10000).toFixed(4)+' ha; perímetro '+g.perimeter.toFixed(1)+' m; '+fixture.length+' vértices.');

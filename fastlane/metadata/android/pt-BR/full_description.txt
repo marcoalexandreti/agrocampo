@@ -1,0 +1,15 @@
+AgroCampo é uma ferramenta de apoio ao planejamento agrícola e à medição de talhões. Pode ser usado sem internet.
+
+• Calcule áreas e perímetros por GPS, coordenadas ou desenho no mapa.
+• Use o mapa interativo ampliável, com controles separados.
+• Importe KML, GPX, GeoJSON, CSV e mapas raster MBTiles autorizados.
+• Calcule a quantidade de sementes, embalagens e custos para diversas culturas.
+• Registre deslocamentos e estime a cobertura de uma operação agrícola.
+• Salve projetos no dispositivo, exporte dados e faça backups.
+• Visualize limites administrativos brasileiros da base Overture Maps (ODbL 1.0).
+
+O aplicativo não contém anúncios, analytics ou rastreadores. A localização é solicitada apenas para o uso do GPS em primeiro plano. Os cálculos e a gestão de projetos são locais.
+
+A visualização de imagens Esri online é opcional e exige sua própria chave de acesso autorizada. Esse serviço de terceiros recebe as solicitações dos azulejos visíveis do mapa, seu IP e a chave. O aplicativo não inclui uma chave nem armazena os azulejos Esri. Imagens de satélite offline podem ser importadas pelo usuário, respeitando suas licenças.
+
+As medições e estimativas agrícolas não substituem um levantamento fundiário profissional ou recomendação técnica para a cultivar e o solo.

@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const html=fs.readFileSync(__dirname+'/../app/src/main/assets/index.html','utf8'),script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+new vm.Script(script);
+let core=script.slice(0,script.indexOf('function readStore'));
+let field=script.slice(script.indexOf('const M=6378137'),script.indexOf('let features=[],draft='));
+const ctx={};vm.createContext(ctx);vm.runInContext(core+field+';globalThis.t={merc,unmerc,coverageAdd,swath,insideXY,ringOf,geom,distance,DEFAULT_POINTS}',ctx);
+let t=ctx.t, a={lat:0,lon:0},b=t.unmerc({x:t.merc(a).x+100/Math.cos(a.lat*Math.PI/180),y:t.merc(a).y}), c=t.merc(a), grid={x:c.x,y:c.y,cell:1,step:1/Math.cos(a.lat*Math.PI/180)},set=new Set();
+let w=t.unmerc(t.merc(a));assert(Math.abs(w.lat-a.lat)<1e-9);assert(Math.abs(w.lon-a.lon)<1e-9);
+let n=t.coverageAdd(a,b,6,grid,set,[]);assert(n>=590&&n<=610);assert.equal(t.coverageAdd(b,a,6,grid,set,[]),0);assert.equal(set.size,n);
+let area=t.geom(t.swath(a,b,6)).area;assert(area>590&&area<610);
+let left={x:c.x,y:c.y-10},right={x:c.x+50/grid.cell*grid.step,y:c.y+10};let ring=[left,{x:right.x,y:left.y},right,{x:left.x,y:right.y}];let clipped=t.coverageAdd(a,b,6,grid,new Set(),ring);assert(clipped>=295&&clipped<=305);
+let dataLine=script.match(/const BUILTIN_MAP=(.*);\nfunction fieldState/)[1];let data=JSON.parse(dataLine);assert.equal(data.satellite,null);assert.equal(t.DEFAULT_POINTS.length,0);assert(data.boundaries[0].data.features.length>=27);assert(data.boundaries[1].data.features.length>=5500);
+console.log('OK: projeção, faixa de 6 m × 100 m, união de repasses, recorte no talhão, '+data.boundaries[0].data.features.length+' registros estaduais e '+data.boundaries[1].data.features.length+' municipais, sem imagem particular incorporada.');

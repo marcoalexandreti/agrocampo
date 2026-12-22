@@ -1,0 +1,1 @@
+First open-source edition. Expandable area map, empty starting project, public Brazilian administrative boundaries, offline map imports and explicitly optional Esri access.

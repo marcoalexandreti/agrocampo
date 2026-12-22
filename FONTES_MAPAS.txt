@@ -1,0 +1,26 @@
+AGROCAMPO — FONTES CARTOGRÁFICAS E LICENÇAS
+
+Base de limites administrativos:
+Overture Maps 2026-12-16, tema divisions (extrações públicas via TerraLab,
+conforme metadados mantidos no projeto original).
+Licença: Open Database License (ODbL) 1.0:
+https://opendatacommons.org/licenses/odbl/1-0/
+Créditos: Overture Maps Foundation; © OpenStreetMap contributors (ODbL);
+geoBoundaries, Esri Community Maps contributors e Land Information New Zealand (LINZ), CC BY 4.0.
+Atribuição oficial: https://docs.overturemaps.org/attribution/
+Fontes públicas: https://docs.overturemaps.org/getting-data/
+
+Os arquivos GeoJSON em mapas/ e as geometrias correspondentes incorporadas
+no objeto BUILTIN_MAP do index.html são derivados da base pública e permanecem
+sob ODbL 1.0. Modificações: extração geográfica, simplificação/compactação e
+conversão de atributos e geometria para visualização offline.
+São 28 registros de região e 5603 de divisão municipal conforme a taxonomia
+da fonte, e não uma contagem legal das unidades administrativas brasileiras.
+Esses limites não constituem malha oficial do IBGE nem cadastro imobiliário.
+
+Não é distribuída imagem específica da propriedade do desenvolvedor.
+As imagens de satélite podem ser importadas por iniciativa do usuário e
+dependem das respectivas licenças. O serviço opcional Esri World Imagery
+é externo, proprietário, requer credencial e não tem seus dados redistribuídos
+neste projeto. A licença Apache-2.0 cobre o código original, não o conteúdo
+de terceiros nem as imagens importadas pelo usuário.

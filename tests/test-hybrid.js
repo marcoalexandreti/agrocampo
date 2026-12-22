@@ -1,0 +1,11 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm");
+const script=fs.readFileSync(__dirname+"/../app/src/main/assets/index.html","utf8").match(/<script>([\s\S]*?)<\/script>/)[1];
+new vm.Script(script);
+let hybrid=script.slice(script.indexOf("const HALF_WORLD="),script.indexOf("let onlineToken="));
+const c={M:6378137};vm.createContext(c);vm.runInContext(hybrid+";globalThis.plan=tilePlan;globalThis.W=WORLD",c);
+const w=c.W,g=c.plan({x:0,y:0,scale:256/w,ready:true},256,256);assert(g.some(t=>t.z===0&&t.x===0&&t.y===0));
+const z=18,s=256*2**z/w,p=c.plan({x:1000000,y:2000000,scale:s,ready:true},412,450);assert(p.length>=4&&p.length<=16);assert(p.every(t=>t.z===z&&t.x>=0&&t.x<2**z&&t.y>=0&&t.y<2**z));
+let q=c.plan({x:0,y:0,scale:s,ready:true},412,450,0,10);assert(q.every(t=>t.z===10));
+let wrap=c.plan({x:w/2+100,y:0,scale:256*2**4/w,ready:true},256,256);assert(wrap.some(t=>t.x===0));assert(wrap.every(t=>t.x>=0&&t.x<16));
+assert.equal(c.plan({ready:false},400,400).length,0);
+console.log("OK: seleção de tiles visíveis, zoom, limite de pacote, antimeridiano, modo não inicializado; "+p.length+" tiles de alta resolução.");

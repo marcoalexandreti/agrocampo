@@ -1,0 +1,15 @@
+AgroCampo is a field measurement and agricultural planning tool with offline-first operation. The app interface is in Brazilian Portuguese.
+
+• Measure field area and perimeter using GPS, coordinates or the interactive map.
+• Expand the map without covering its controls.
+• Import KML, GPX, GeoJSON, CSV and licensed raster MBTiles.
+• Estimate seed requirements, packages and costs for various crops.
+• Track agricultural operations and estimate covered area.
+• Save and export local projects and backups.
+• Display Brazilian administrative boundaries from Overture Maps (ODbL 1.0).
+
+There are no ads, analytics or trackers. GPS is used only on request in the foreground. Projects and calculations remain on the device.
+
+Optional online Esri imagery requires the user's own authorized access key. The third-party service receives visible tile coordinates, the IP address and the access key. Esri tiles are not archived. Users may also import licensed offline satellite imagery.
+
+Measurements and estimates are not a substitute for professional surveys or agronomic recommendations.

@@ -1,0 +1,2 @@
+# Base de dados cartográfica separada
+Estes arquivos são extrações públicas do tema divisions de Overture Maps (versão informada no projeto original: 2026-12-16), fornecidas originalmente via TerraLab. Seu conteúdo derivado é licenciado sob [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), não sob Apache-2.0. A atribuição completa consta em `../FONTES_MAPAS.txt`. As mesmas geometrias, em formato mais compacto, estão incorporadas na interface HTML para utilização offline. Os dados não são limites fundiários oficiais.

@@ -1,0 +1,1 @@
+Primeira edição de código aberto. Mapa ampliável na tela de área, dados iniciais vazios, limites públicos do Brasil, importação de imagens e MBTiles offline e uso opcional informado do Esri.

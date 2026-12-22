@@ -1,0 +1,9 @@
+# Privacidade — AgroCampo
+A edição pública começa com um talhão vazio. O aplicativo não possui uma conta própria, anúncios, analytics ou telemetria de aplicação.
+
+- **Localização:** quando você pressiona Ativar GPS, o Android solicita a permissão de localização precisa. A coleta de posições ocorre em primeiro plano e a gravação para quando o aplicativo é colocado em segundo plano. Coordenadas e dados da operação são usados para medições. Os dados que você optar por salvar ficam no dispositivo.
+- **Armazenamento:** projetos, parâmetros, camadas e pacotes de imagem ficam no armazenamento local; não há servidor AgroCampo. O backup automático do Android foi desabilitado na configuração do aplicativo. Você pode criar manualmente arquivos de backup, que podem conter coordenadas de propriedades; proteja-os. O backup JSON não inclui os arquivos das camadas externas.
+- **Importação e exportação:** o seletor de arquivos do Android permite escolher os arquivos pertinentes. O destino de um arquivo exportado depende da sua escolha.
+- **Serviço Esri (opcional):** a ativação é voluntária, exige chave autorizada e conexão. O provedor Esri recebe os índices de azulejos solicitados, o endereço IP e a chave de acesso; os azulejos revelam a região exibida. O aplicativo mantém a chave em memória e não arquiva os azulejos obtidos. A atividade do provedor está sujeita à [política da Esri](https://www.esri.com/en-us/privacy/privacy-statements/privacy-statement). Escolha a fonte offline para evitar essas solicitações.
+- **Exclusão:** apague projetos no aplicativo, remova as camadas/MBTiles e, se necessário, limpe os dados do aplicativo no Android. Arquivos exportados devem ser excluídos separadamente.
+- **Contato:** após disponibilização do repositório público, use a seção Issues para relatar problemas. Não publique dados de localização, chaves de acesso ou informações pessoais nas Issues.
